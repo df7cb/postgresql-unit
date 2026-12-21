@@ -14,6 +14,18 @@ DATA_built = unit--2--3.sql \
 REGRESS = extension tables unit binary unicode prefix units time temperature functions language_functions round derived compare aggregate iec custom
 EXTRA_CLEAN = unitparse.yy.* powers powers.o unit-*.dump unitparse.tab.*
 
+HAS_CROSSTAB = $(shell [ $(VERSION_NUM) -ge 90600 ] && echo yes)
+ifeq ($(HAS_CROSSTAB),yes)
+REGRESS += crosstab convert
+endif
+
+ifneq ($(UPGRADE_TESTING),)
+# upgrade testing, not enabled by default (needs extension actually installed)
+# start upgrade tests on version 6 since that's the first one with unit_load
+DATA_built += unit--6.sql
+REGRESS += upgrade
+endif
+
 # avoid add/mult contraction so '-459.67 °F' is really '0 K'
 # problem visible on ppc64el Ubuntu trusty..zesty (Debian unaffected)
 PG_CPPFLAGS += -ffp-contract=off
@@ -21,14 +33,6 @@ PG_CPPFLAGS += -ffp-contract=off
 PG_CONFIG = pg_config
 PGXS := $(shell $(PG_CONFIG) --pgxs)
 include $(PGXS)
-
-HAS_CROSSTAB = $(shell [ $(VERSION_NUM) -ge 90600 ] && echo yes)
-ifeq ($(HAS_CROSSTAB),yes)
-REGRESS += crosstab convert
-endif
-
-# upgrade testing, not enabled by default (needs extension actually installed)
-#REGRESS += upgrade
 
 unit.o: unit.c unit.h defined_units.h float8out_unit.h
 
