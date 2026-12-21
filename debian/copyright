@@ -41,12 +41,6 @@ License: PostgreSQL
  ON AN "AS IS" BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO OBLIGATIONS TO
  PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
 
-Files: unitparse.tab.c
-       unitparse.tab.h
-Copyright: 1984, 1989-1990, 2000-2015, 2018-2021
-           Free Software Foundation, Inc.
-License: GPL-3+ with Bison-2.2 exception
-
 Files: debian/*
 Copyright: 2016-2026 Christoph Berg <myon@debian.org>
 License: GPL-2+
