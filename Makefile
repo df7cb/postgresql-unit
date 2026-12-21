@@ -1,14 +1,16 @@
 MODULE_big = unit
 OBJS = unit.o unitparse.yy.o unitparse.tab.o
 EXTENSION = unit
-DATA = unit_prefixes.data unit_units.data \
-	   unit--1.sql unit--1--2.sql \
-	   unit--2.sql
-DATA_built = unit--2--3.sql unit--3.sql \
-			 unit--3--4.sql unit--4.sql \
-			 unit--4--5.sql unit--5.sql \
-			 unit--5--6.sql unit--6.sql \
-			 unit--6--7.sql unit--7.sql
+# We only ship the upgrade scripts and the latest --x.sql file.
+# Older --x.sql scripts are kept in git for reference.
+DATA = unit_prefixes.data unit_units.data unit--1--2.sql
+DATA_built = unit--2--3.sql \
+	     unit--3--4.sql \
+	     unit--4--5.sql \
+	     unit--5--6.sql \
+	     unit--6--7.sql \
+	     unit--7--8.sql \
+	     unit--8.sql
 REGRESS = extension tables unit binary unicode prefix units time temperature functions language_functions round derived compare aggregate iec custom
 EXTRA_CLEAN = unitparse.yy.* powers powers.o unit-*.dump unitparse.tab.*
 
