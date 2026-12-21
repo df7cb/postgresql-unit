@@ -1,5 +1,5 @@
---- definitions.units	2026-10-05 21:18:09.037553483 +0200
-+++ definitions.units.patched	2026-10-05 21:22:32.209287604 +0200
+--- definitions.units
++++ definitions.units.patched
 @@ -238,7 +238,7 @@
                   # equator to a pole.
  
