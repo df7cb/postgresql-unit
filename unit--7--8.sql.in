@@ -1,4 +1,5 @@
 -- load prefixes and units tables
+DROP FUNCTION IF EXISTS unit_load();
 CREATE FUNCTION unit_load()
 	RETURNS VOID
 	LANGUAGE plpgsql
@@ -19,5 +20,7 @@ INSERT INTO unit_units
 		(SELECT name FROM unit_units u WHERE u.name = t.name);
 DROP TABLE pg_temp.tmp_units;
 END;$$;
+
+COMMENT ON FUNCTION unit_load() IS 'Loads/upgrades the unit_units and unit_prefixes contents from the data files on disk';
 
 SELECT unit_load();

@@ -109,6 +109,3 @@ CREATE TYPE unitrange AS RANGE (
 	SUBTYPE_OPCLASS = unit_strict_ops,
 	SUBTYPE_DIFF = unit_diff
 );
-
--- load prefixes and units tables
-SELECT unit_load();
